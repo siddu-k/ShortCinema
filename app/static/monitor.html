@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortCinemas | Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="dashboard-body">
+    <header class="dash-nav">
+      <div class="dash-brand">SHORTCINEMAS MONITOR</div>
+      <div class="active-server">Live route: <span id="active-server">checking...</span></div>
+      <div class="dash-actions">
+        <a class="btn-ghost link-btn" href="/dashboard">Back</a>
+        <button id="refresh-btn" class="btn-ghost" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main class="content-row monitor-layout">
+      <section class="monitor-summary">
+        <div class="summary-card">
+          <h3>Total Instances</h3>
+          <p id="total-instances">3</p>
+        </div>
+        <div class="summary-card">
+          <h3>Healthy Instances</h3>
+          <p id="healthy-instances">0</p>
+        </div>
+        <div class="summary-card">
+          <h3>Avg CPU</h3>
+          <p id="avg-cpu">0%</p>
+        </div>
+        <div class="summary-card">
+          <h3>Avg Memory</h3>
+          <p id="avg-memory">0%</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head on-dark">
+          <h2>Server Pods / Instances</h2>
+        </div>
+        <div id="monitor-cards" class="monitor-grid"></div>
+      </section>
+
+      <p id="monitor-status" class="status"></p>
+    </main>
+
+    <script src="/static/js/monitor.js"></script>
+  </body>
+</html>

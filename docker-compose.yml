@@ -1,0 +1,73 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: shortcinemas_postgres
+    environment:
+      POSTGRES_USER: netflix_user
+      POSTGRES_PASSWORD: netflix_pass
+      POSTGRES_DB: netflix_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netflix_user -d netflix_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - netflix_network
+
+  app1:
+    build: .
+    container_name: shortcinemas_app1
+    environment:
+      DATABASE_URL: postgresql://netflix_user:netflix_pass@postgres:5432/netflix_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - netflix_network
+
+  app2:
+    build: .
+    container_name: shortcinemas_app2
+    environment:
+      DATABASE_URL: postgresql://netflix_user:netflix_pass@postgres:5432/netflix_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - netflix_network
+
+  app3:
+    build: .
+    container_name: shortcinemas_app3
+    environment:
+      DATABASE_URL: postgresql://netflix_user:netflix_pass@postgres:5432/netflix_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - netflix_network
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: shortcinemas_nginx
+    depends_on:
+      - app1
+      - app2
+      - app3
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - netflix_network
+
+volumes:
+  postgres_data:
+
+networks:
+  netflix_network:
+    driver: bridge

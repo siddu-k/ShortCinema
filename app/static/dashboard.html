@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortCinemas | Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="dashboard-body">
+    <header class="dash-nav">
+      <div class="dash-brand">SHORTCINEMAS</div>
+      <div class="active-server">Active server: <span id="active-server">checking...</span></div>
+      <div class="dash-actions">
+        <a class="btn-ghost link-btn" href="/monitor">Monitor</a>
+        <button id="refresh-btn" class="btn-ghost" type="button">Refresh</button>
+        <button id="logout-btn" class="btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="dash-hero">
+        <div class="dash-hero-overlay">
+          <p class="hero-kicker">YOUR LIBRARY</p>
+          <h1>Stream and manage your uploaded videos</h1>
+          <p class="hero-copy">One user stays on one server instance during session for smooth playback.</p>
+        </div>
+      </section>
+
+      <section class="content-row">
+        <div class="section-head on-dark">
+          <h2>My Videos</h2>
+        </div>
+        <div id="movies" class="movie-grid"></div>
+        <p id="status" class="status"></p>
+      </section>
+    </main>
+
+    <button id="open-upload" class="add-fab" type="button" aria-label="Add video">+</button>
+
+    <aside id="upload-panel" class="upload-panel hidden" aria-hidden="true">
+      <div class="upload-header">
+        <h3>Add Video</h3>
+        <button id="close-upload" class="btn-ghost" type="button">Close</button>
+      </div>
+      <form id="movie-form" class="form-grid" enctype="multipart/form-data">
+        <label>
+          Title
+          <input id="title" type="text" required />
+        </label>
+        <label>
+          Genre
+          <input id="genre" type="text" required />
+        </label>
+        <label>
+          Description
+          <textarea id="description" rows="4" required></textarea>
+        </label>
+        <label>
+          Video file
+          <input id="video-file" type="file" accept="video/*" required />
+        </label>
+        <button type="submit" class="btn-primary">Upload</button>
+      </form>
+    </aside>
+
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>
